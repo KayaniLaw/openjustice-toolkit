@@ -1,6 +1,6 @@
 # Independent legal content review
 
-OpenJustice Toolkit is a free, independent educational project. It is not a law firm, legal aid provider, registered charity or court affiliate. It does not provide individualized legal advice, determine eligibility, select forms or calculate legal deadlines. Independent legal review is invited, not completed.
+Justice Without Barriers is a free, independent educational project. It is not a law firm, legal aid provider, registered charity or court affiliate. It does not provide individualized legal advice, determine eligibility, select forms or calculate legal deadlines. Independent legal review is invited, not completed.
 
 ## Who can help
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 const {createPreparationPlan,listSupportedOptions,formatPreparationPlan}=require('./lib.js');
-const HELP='OpenJustice Toolkit — local command-line tool\n\nUsage:\n  node cli.js --jurisdiction ny --topic housing [--format json|text]\n  node cli.js --list\n  node cli.js --help\n\nJurisdictions: ny, fl, other (other U.S. state)\nTopics: general, family, housing, debt\nDefault: other / general / json. No personal details or network required.\n';
+const HELP='Justice Without Barriers — local command-line tool\n\nUsage:\n  node cli.js --jurisdiction ny --topic housing [--format json|text]\n  node cli.js --list\n  node cli.js --help\n\nJurisdictions: ny, fl, other (other U.S. state)\nTopics: general, family, housing, debt\nDefault: other / general / json. No personal details or network required.\n';
 function run(args){
  if(args.includes('--help')||args.includes('-h'))return HELP;
  if(args.length===1&&args[0]==='--list')return JSON.stringify(listSupportedOptions(),null,2)+'\n';
@@ -14,3 +14,4 @@ function run(args){
 }
 if(require.main===module){try{process.stdout.write(run(process.argv.slice(2)))}catch(error){process.stderr.write(error.message+'\nUse --help for usage.\n');process.exitCode=2}}
 module.exports={run};
+

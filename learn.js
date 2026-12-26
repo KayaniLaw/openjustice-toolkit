@@ -180,14 +180,15 @@ const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 function anchor([title,url]){const a=el('a',title);a.href=url;a.rel='noreferrer';return a}
 function sourceList(parent,sources){const ul=el('ul',null,'learn-links');for(const source of sources){const li=el('li');li.append(anchor(source));ul.append(li)}parent.append(ul)}
+let termLimit=12;
 function renderDictionary(){
  const results=searchTerms($('term-search').value,$('term-category').value);
- $('term-count').textContent=results.length+' term'+(results.length===1?'':'s');
- const list=$('term-results');list.replaceChildren();
+ $('term-count').textContent='Showing '+Math.min(termLimit,results.length)+' of '+results.length+' terms';
+ const list=$('term-results');list.replaceChildren();$('term-more').hidden=results.length<=termLimit;
  if(!results.length){list.append(el('p','No matching terms. Try a shorter word or choose all categories.'));return}
- for(const t of results){const article=el('article',null,'term-card');article.append(el('p',t.category,'term-category'),el('h3',t.term),el('p',t.definition),el('p',t.example,'example'));list.append(article)}
+ for(const t of results.slice(0,termLimit)){const article=el('article',null,'term-card');article.append(el('p',t.category,'term-category'),el('h3',t.term),el('p',t.definition),el('p',t.example,'example'));list.append(article)}
 }
-$('term-search').addEventListener('input',renderDictionary);$('term-category').addEventListener('change',renderDictionary);$('term-clear').addEventListener('click',()=>{$('term-search').value='';$('term-category').value='all';renderDictionary();$('term-search').focus()});renderDictionary();
+$('term-more').addEventListener('click',()=>{termLimit+=12;renderDictionary()});$('term-search').addEventListener('input',()=>{termLimit=12;renderDictionary()});$('term-category').addEventListener('change',()=>{termLimit=12;renderDictionary()});$('term-clear').addEventListener('click',()=>{$('term-search').value='';$('term-category').value='all';termLimit=12;renderDictionary();$('term-search').focus()});renderDictionary();
 let currentStep=0;
 function renderMap(reset=false){
  const available=getMaps($('map-state').value);

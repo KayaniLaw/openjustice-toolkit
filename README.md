@@ -1,6 +1,8 @@
-# OpenJustice Toolkit
+# Justice Without Barriers
 
-An independent, MIT-licensed public-interest software project for people preparing to seek legal help or navigate court self-help resources. Early prototype (v0.6, learning hub, printable workbooks and community review), with New York, Florida and nationwide U.S. resource coverage.
+**Public website:** [justicewithoutbarriers.com](https://justicewithoutbarriers.com/)
+
+An independent, MIT-licensed public-interest software project for people preparing to seek legal help or navigate court self-help resources. Early prototype (task-led navigation, learning hub, printable workbooks and community review), with New York, Florida and nationwide U.S. resource coverage.
 
 ## What it does
 - Provides 20 plain-language, downloadable New York and Florida consumer guides on family law, eviction, deposits, debt collection, small claims, court costs and finding the right court. Each includes preparation steps, documents to gather privately, questions and authoritative links. No individualized advice or deadline calculation.
@@ -76,3 +78,8 @@ MIT; see LICENSE.
 - Public [independent legal review invitation](https://github.com/KayaniLaw/openjustice-toolkit/issues/1) and [review policy](REVIEW_POLICY.md). No independent review is represented as completed.
 - Transparent future sponsorship policy; funding is not currently enabled. The toolkit remains free.
 - Rebuild the PDFs with `python make-workbooks.py` (optional ReportLab dependency; the built files are already included).
+
+### Task-led website redesign
+- Clear entry points for legal guides, court preparation, legal aid and the dictionary.
+- Explicit state choice; no default to New York. State-specific content is separated from nationwide resources.
+- Canonical website URL and refreshed downloadable workbooks.

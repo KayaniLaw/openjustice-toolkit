@@ -434,7 +434,7 @@ const guideData={
           "Where do I submit the application?",
           "Which fees are waived if approved, and which remain?"
         ],
-        "warning": "Eligibility is determined by the relevant authority. Never enter income, account numbers or other case details in OpenJustice.",
+        "warning": "Eligibility is determined by the relevant authority. Never enter income, account numbers or other case details on this website.",
         "links": [
           {
             "title": "Florida Supreme Court — civil indigent status application",
@@ -703,9 +703,9 @@ if(typeof document!=='undefined'){
  function renderGuides(){
    const state=$('state').value,topic=$('topic').value, wrapper=$('guide-list');wrapper.replaceChildren();$('guide-status').textContent='';
    const guides=getGuides(state,topic);
-   $('guide-caption').textContent=guides.length?'Choose a situation below for a plain-language explanation, preparation tasks and source links.':'Detailed state guides are currently available for New York and Florida only. Use the nationwide resources above for other U.S. states.';
+   $('guide-caption').textContent=guides.length?'Choose a situation below for a plain-language explanation, preparation tasks and source links.':'Detailed state guides are currently available for New York and Florida only. Use the nationwide resources in Find help for other U.S. states.';
    for(const [i,g] of guides.entries()){
-     const details=element('details',null,'guide');details.open=i===0;const summary=element('summary');summary.append(element('span',g.title,'guide-heading'));details.append(summary);
+     const details=element('details',null,'guide');details.open=false;const summary=element('summary');summary.append(element('span',g.title,'guide-heading'));details.append(summary);
      const body=element('div',null,'guide-body');body.append(element('p',g.summary,'guide-summary'));list(body,'Prepare for the next step',g.steps);list(body,'Documents to gather privately',g.documents);list(body,'Questions to ask a clerk or legal adviser',g.questions);
      const warn=element('p',null,'guide-warning');warn.append(element('strong','Important: '),document.createTextNode(g.warning));body.append(warn);
      body.append(element('h3','Authoritative resources'));const links=element('ul',null,'guide-links');for(const link of g.links){const li=element('li');const a=element('a',link.title);a.href=link.url;a.rel='noreferrer';li.append(a);links.append(li)}body.append(links);
@@ -714,3 +714,4 @@ if(typeof document!=='undefined'){
  }
  $('state').addEventListener('change',renderGuides);$('topic').addEventListener('change',renderGuides);renderGuides();
 }
+

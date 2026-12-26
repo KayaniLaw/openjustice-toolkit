@@ -1,4 +1,4 @@
-"""Build the five blank printable OpenJustice workbooks. No personal data needed."""
+"""Build the five blank printable Justice Without Barriers workbooks. No personal data needed."""
 from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import letter
@@ -48,7 +48,7 @@ def lines(c,t,x,y,width=WIDTH,size=11,leading=15,ink=DARK,weight='Helvetica'):
 def rule(c,y):c.setStrokeColor(color(LINE));c.setLineWidth(.7);c.line(M,y,RIGHT,y)
 def head(c,topic,page,title):
     c.setFillColor(color(GREEN));c.rect(0,H-85,W,85,fill=1,stroke=0)
-    text(c,M,H-30,'OPENJUSTICE TOOLKIT  /  '+topic.upper(),10,'Helvetica-Bold','#c5e8d0')
+    text(c,M,H-30,'JUSTICE WITHOUT BARRIERS  /  '+topic.upper(),10,'Helvetica-Bold','#c5e8d0')
     text(c,M,H-59,title,23,'Helvetica-Bold','#ffffff')
     text(c,M,32,'Private worksheet - do not upload or post. General information only.',9,'Helvetica',MUTED)
     c.setFillColor(color(MUTED));c.setFont('Helvetica-Bold',9);c.drawRightString(RIGHT,32,f'{page} / 3')
@@ -77,7 +77,7 @@ def link(c,y,title,url):
     return y-15
 for key,(topic,desc,warning,docs,questions) in DATA.items():
     c=canvas.Canvas(str(OUT/f'{key}-preparation-workbook.pdf'),pagesize=letter,pageCompression=1,invariant=1)
-    c.setTitle(f'OpenJustice Toolkit | {topic}');c.setAuthor('OpenJustice Toolkit')
+    c.setTitle(f'Justice Without Barriers | {topic}');c.setAuthor('Justice Without Barriers')
     y=head(c,topic,1,'Plan your next step')
     y=lines(c,desc,M,y,WIDTH,12,17,MUTED)-10
     y=caution(c,y,'This is a private organizer, not a court form or legal advice. '+warning)
@@ -116,6 +116,6 @@ for key,(topic,desc,warning,docs,questions) in DATA.items():
     y=writing(c,y-4,3)
     y=section(c,y,'Official and trusted guidance')
     for title,url in SOURCES[key]:y=link(c,y,title,url)
-    y=lines(c,'Visit openjustice-toolkit.nabeel-kayani.chatgpt.site for additional state-specific guides. Sources reviewed Dec 26, 2026. Verify current requirements.',M,y-5,WIDTH,9,12,MUTED)
+    y=lines(c,'Visit justicewithoutbarriers.com for additional state-specific guides. Sources reviewed Dec 26, 2026. Verify current requirements.',M,y-5,WIDTH,9,12,MUTED)
     assert y>48,(key,3,y)
     c.showPage();c.save()
