@@ -1,6 +1,6 @@
 # OpenJustice Toolkit
 
-An independent, MIT-licensed public-interest software project for people preparing to seek legal help or navigate court self-help resources. Early prototype (v0.5, learning hub, consumer guides and reusable source library), with New York, Florida and nationwide U.S. resource coverage.
+An independent, MIT-licensed public-interest software project for people preparing to seek legal help or navigate court self-help resources. Early prototype (v0.6, learning hub, printable workbooks and community review), with New York, Florida and nationwide U.S. resource coverage.
 
 ## What it does
 - Provides 20 plain-language, downloadable New York and Florida consumer guides on family law, eviction, deposits, debt collection, small claims, court costs and finding the right court. Each includes preparation steps, documents to gather privately, questions and authoritative links. No individualized advice or deadline calculation.
@@ -69,3 +69,10 @@ MIT; see LICENSE.
 - Separate filterable directory with 24 resource records, including statewide legal aid, local court information and consumer protection.
 - Mission and privacy principles. Browser-only interactions, no accounts or case records.
 - Source links reviewed December 26, 2026. Content is general educational material, not individual legal advice, a deadline calculator, or a substitute for official instructions. Independent legal review and continued link maintenance are welcome.
+
+### v0.6 — Court preparation and community support
+- Five three-page printable PDF workbooks: general hearing, family, housing, consumer debt and small claims. Download from the website; keep completed worksheets offline. These are private organizers, not court forms.
+- Urgent legal aid shortcuts by state and frequently asked questions.
+- Public [independent legal review invitation](https://github.com/KayaniLaw/openjustice-toolkit/issues/1) and [review policy](REVIEW_POLICY.md). No independent review is represented as completed.
+- Transparent future sponsorship policy; funding is not currently enabled. The toolkit remains free.
+- Rebuild the PDFs with `python make-workbooks.py` (optional ReportLab dependency; the built files are already included).

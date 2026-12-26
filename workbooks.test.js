@@ -1,0 +1,7 @@
+'use strict';
+const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
+const root=fs.existsSync(path.join(__dirname,'dist/index.html'))?path.join(__dirname,'dist'):__dirname;
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+test('five workbook links resolve to valid-size PDF assets',()=>{const links=[...html.matchAll(/href="(workbooks\/[a-z-]+\.pdf)" download/g)].map(m=>m[1]);assert.equal(links.length,5);assert.equal(new Set(links).size,5);for(const link of links){const bytes=fs.readFileSync(path.join(root,link));assert.equal(bytes.subarray(0,5).toString(),'%PDF-');assert.ok(bytes.length>2500);assert.match(bytes.toString('latin1'),/\/Count 3/)}});
+test('support is transparent and uses the actual review issue without a checkout',()=>{assert.match(html,/https:\/\/github.com\/KayaniLaw\/openjustice-toolkit\/issues\/1/);assert.match(html,/Sponsorship is not yet enabled/);assert.match(html,/not yet independently verified/);assert.doesNotMatch(html,/href="[^"]*(paypal\.me|buymeacoffee\.com|ko-fi\.com|github\.com\/sponsors\/KayaniLaw)/)});
+test('workbooks, urgent help and support have working section links',()=>{for(const id of ['workbooks','urgent-help','support']){assert.match(html,new RegExp('id="'+id+'"'));assert.match(html,new RegExp('href="#'+id+'"'))}assert.match(html,/Never upload completed workbooks/)});
