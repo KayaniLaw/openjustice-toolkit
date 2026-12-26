@@ -8,7 +8,7 @@
     "openjustice": "cli.js"
   },
   "scripts": {
-    "test": "node --test toolkit.test.js lib.test.js guides.test.js learn.test.js workbooks.test.js"
+    "test": "node --test toolkit.test.js lib.test.js guides.test.js learn.test.js workbooks.test.js accessibility.test.js"
   },
   "engines": {
     "node": ">=18"

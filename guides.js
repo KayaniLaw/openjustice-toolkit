@@ -705,11 +705,11 @@ if(typeof document!=='undefined'){
    const guides=getGuides(state,topic);
    $('guide-caption').textContent=guides.length?'Choose a situation below for a plain-language explanation, preparation tasks and source links.':'Detailed state guides are currently available for New York and Florida only. Use the nationwide resources in Find help for other U.S. states.';
    for(const [i,g] of guides.entries()){
-     const details=element('details',null,'guide');details.open=false;const summary=element('summary');summary.append(element('span',g.title,'guide-heading'));details.append(summary);
+     const details=element('details',null,'guide');details.open=false;details.id='guide-'+g.id;const summary=element('summary');summary.append(element('span',g.title,'guide-heading'));details.append(summary);
      const body=element('div',null,'guide-body');body.append(element('p',g.summary,'guide-summary'));list(body,'Prepare for the next step',g.steps);list(body,'Documents to gather privately',g.documents);list(body,'Questions to ask a clerk or legal adviser',g.questions);
      const warn=element('p',null,'guide-warning');warn.append(element('strong','Important: '),document.createTextNode(g.warning));body.append(warn);
      body.append(element('h3','Authoritative resources'));const links=element('ul',null,'guide-links');for(const link of g.links){const li=element('li');const a=element('a',link.title);a.href=link.url;a.rel='noreferrer';li.append(a);links.append(li)}body.append(links);
-     const button=element('button','Download this guide','secondary guide-download');button.type='button';button.addEventListener('click',()=>download(g));body.append(button);details.append(body);wrapper.append(details);
+     const button=element('button','Download this guide','secondary guide-download');button.type='button';button.addEventListener('click',()=>download(g));body.append(button);const share=element('a','Direct link to this guide','guide-share');share.href='#guides?state='+encodeURIComponent(state)+'&topic='+encodeURIComponent(topic)+'&guide='+encodeURIComponent(g.id);body.append(share);details.append(body);wrapper.append(details);
    }
  }
  $('state').addEventListener('change',renderGuides);$('topic').addEventListener('change',renderGuides);renderGuides();

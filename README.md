@@ -83,3 +83,8 @@ MIT; see LICENSE.
 - Clear entry points for legal guides, court preparation, legal aid and the dictionary.
 - Explicit state choice; no default to New York. State-specific content is separated from nationwide resources.
 - Canonical website URL and refreshed downloadable workbooks.
+
+### Accessibility and professional resources
+- Larger text, session-only text-size preference, improved navigation, and issue-based consumer shortcuts.
+- First court visit, language and disability assistance, and official forms / fees.
+- Dedicated professional section with official legal research starting points, searchable guide register, deep links and CSV export. Independent legal review remains pending.
