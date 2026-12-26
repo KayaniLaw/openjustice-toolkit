@@ -1,8 +1,9 @@
 # OpenJustice Toolkit
 
-An independent, MIT-licensed public-interest software project for people preparing to seek legal help or navigate court self-help resources. Early prototype (v0.3 source library; v0.2 web interface), with New York, Florida and nationwide U.S. resource coverage.
+An independent, MIT-licensed public-interest software project for people preparing to seek legal help or navigate court self-help resources. Early prototype (v0.4, consumer guides and reusable source library), with New York, Florida and nationwide U.S. resource coverage.
 
 ## What it does
+- Provides 20 plain-language, downloadable New York and Florida consumer guides on family law, eviction, deposits, debt collection, small claims, court costs and finding the right court. Each includes preparation steps, documents to gather privately, questions and authoritative links. No individualized advice or deadline calculation.
 - Builds a printable, downloadable preparation checklist for general, family, housing or consumer debt matters.
 - Links to court resources, national legal aid and topic-specific federal information.
 - Tracks completion during the current page session; no account or case details required.
@@ -17,7 +18,7 @@ The source is a static site suitable for GitHub Pages: configure deployment from
 Download or clone the repository and open `index.html` in a browser. To serve it locally, run `python -m http.server 8000` from the repository and visit http://localhost:8000. No server is required for the application itself.
 
 ## Reuse in other software
-The toolkit now includes a versioned preparation-plan JSON format and a zero-dependency Node.js library. Developers can use the same checklist and resource selection as the browser tool without using the website.
+The toolkit also exports `getGuides(state, topic)` and `guideText(guide)` from `guides.js`. The guidance is source-linked general information and does not assess the user’s circumstances. The toolkit includes a versioned preparation-plan JSON format and a zero-dependency Node.js library. Developers can use the same checklist and resource selection as the browser tool without using the website.
 
 ```js
 const { createPreparationPlan } = require('./lib.js');
@@ -36,7 +37,7 @@ node cli.js --jurisdiction fl --topic housing --format json
 The output includes schemaVersion, jurisdiction, topic, a disclaimer, checklist tasks and labelled source links including the recorded verification date. Invalid options fail clearly instead of silently selecting another jurisdiction. This is a local library and CLI, not a hosted API, and the package has not been published to npm. 
 
 ## Tests
-Run `npm test` using Node.js 18 or newer. No package installation required. Tests cover the browser's core logic, developer library and CLI behavior.
+Run `npm test` using Node.js 18 or newer. No package installation required. Tests cover the browser's core logic, developer library, CLI behavior and guide completeness. Guide links and information were checked against the linked court, state agency and federal resources on 2026-12-26; independent legal review is still recommended.
 
 ## Privacy and security
 The application asks only for jurisdiction and issue category, and holds checked items in memory. It does not use cookies, local storage, analytics, user accounts, file uploads or an external API. It generates the checklist locally. Hosting services may process standard access logs. External resource links are third-party sites with their own privacy practices. Do not submit client or personal information to public GitHub issues.
