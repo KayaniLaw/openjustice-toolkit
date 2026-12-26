@@ -1,4 +1,6 @@
-# Contributing to OpenJustice Toolkit
+# Contributing to Justice Without Barriers
+
+Public website: https://justicewithoutbarriers.com/
 
 Contributions are welcome: corrections to resource links, accessibility improvements, translations with review, and reusable software functionality.
 
