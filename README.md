@@ -1,14 +1,17 @@
 # OpenJustice Toolkit
 
-An independent, MIT-licensed public-interest software project for people preparing to seek legal help or navigate court self-help resources. Early prototype (v0.1), focused on New York and Florida.
+An independent, MIT-licensed public-interest software project for people preparing to seek legal help or navigate court self-help resources. Early prototype (v0.2), with New York, Florida and nationwide U.S. resource coverage.
 
 ## What it does
 - Builds a printable, downloadable preparation checklist for general, family, housing or consumer debt matters.
-- Links to official court resources for the selected jurisdiction.
+- Links to court resources, national legal aid and topic-specific federal information.
 - Tracks completion during the current page session; no account or case details required.
 - Works without external software dependencies; the interface uses plain HTML, CSS and JavaScript.
 
 It does not give legal advice, choose forms, calculate legal deadlines, determine rights or eligibility, file documents, or establish an attorney-client relationship. Users should confirm requirements directly with their court or a qualified legal professional. The Florida links are primarily family law resources, not a comprehensive guide to housing or debt law. This is not affiliated with a court or legal aid provider.
+
+## Hosting
+The source is a static site suitable for GitHub Pages: configure deployment from the main branch and root folder. No build required.
 
 ## Run locally
 Download or clone the repository and open `index.html` in a browser. To serve it locally, run `python -m http.server 8000` from the repository and visit http://localhost:8000. No server is required for the application itself.
@@ -17,7 +20,7 @@ Download or clone the repository and open `index.html` in a browser. To serve it
 Run `node --test toolkit.test.js` using Node.js 18 or newer. No package installation required.
 
 ## Privacy and security
-The application asks only for jurisdiction and issue category, and holds checked items in memory. It does not use cookies, local storage, analytics, user accounts, file uploads or an external API. It generates the checklist locally. External court links are third-party sites with their own privacy practices. Do not submit client or personal information to public GitHub issues.
+The application asks only for jurisdiction and issue category, and holds checked items in memory. It does not use cookies, local storage, analytics, user accounts, file uploads or an external API. It generates the checklist locally. Hosting services may process standard access logs. External resource links are third-party sites with their own privacy practices. Do not submit client or personal information to public GitHub issues.
 
 ## Source policy
 Official links were checked on 2026-12-26:
@@ -25,6 +28,12 @@ Official links were checked on 2026-12-26:
 - [NY Courts clerk guidance](https://www.nycourts.gov/help/representing-yourself-court/how-clerks-office-can-help)
 - [Florida Courts Help](https://help.flcourts.gov/about-florida-courts-help)
 - [Florida self-help directory](https://help.flcourts.gov/Self-Help-Centers-Near-You)
+
+- [New York courts lawyer finder](https://www.nycourts.gov/help/representing-yourself-court/find-lawyer)
+- [Florida Bar referral](https://www.floridabar.org/public/lrs/)
+- [Legal Services Corporation civil legal aid locator](https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help)
+- [HUD counseling resources](https://www.hud.gov/hud-partners/single-family-about-housing-counseling/)
+- [CFPB debt collection resources](https://www.consumerfinance.gov/consumer-tools/debt-collection/)
 
 ## Contributing and roadmap
 Report broken links, accessibility issues or software defects through GitHub Issues, without case information. Proposed changes should include official sources for any new legal resource and tests for new logic. Planned work: broader resource coverage, usability feedback from consenting volunteers, additional accessibility testing and a review process for resource updates. No adoption or institutional endorsement is claimed. The maintainer should review and approve legal content before broader distribution.
