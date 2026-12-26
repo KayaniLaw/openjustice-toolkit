@@ -88,3 +88,9 @@ MIT; see LICENSE.
 - Larger text, session-only text-size preference, improved navigation, and issue-based consumer shortcuts.
 - First court visit, language and disability assistance, and official forms / fees.
 - Dedicated professional section with official legal research starting points, searchable guide register, deep links and CSV export. Independent legal review remains pending.
+
+### Consumer-first navigation and early legal help
+- Five central navigation choices, with a separate professional hub.
+- Immediate routes to free legal assistance, urgent court-paper guidance and hearing preparation.
+- State-specific legal aid, volunteer lawyer resources, court fee waiver links and urgent referrals; both-state filterable directory independent of guide selection.
+- Plain-language court-document explanations and professional volunteer links. Eligibility, availability and legal requirements must be confirmed; independent legal review remains pending.

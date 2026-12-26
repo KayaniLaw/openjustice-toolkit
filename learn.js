@@ -172,7 +172,7 @@ const resourceRecords=[
  ['both','Debt','Consumer protection',...links.cfpb,'Steps after being sued; read local court instructions as well.']
 ].map(([state,topic,kind,title,url,description])=>({state,topic,kind,title,url,description}));
 function getLearnResources(state,topic='all',kind='all'){
- return resourceRecords.filter(r=>(r.state===state||r.state==='both')&&(topic==='all'||r.topic===topic||r.topic==='All topics')&&(kind==='all'||r.kind===kind)).map(r=>({...r}));
+ return resourceRecords.filter(r=>(state==='all'||r.state===state||r.state==='both')&&(topic==='all'||r.topic===topic||r.topic==='All topics')&&(kind==='all'||r.kind===kind)).map(r=>({...r}));
 }
 if(typeof module!=='undefined')module.exports={searchTerms,getMaps,getLearnResources,terms,glossarySource,federalGlossary};
 if(typeof document==='undefined')return;
@@ -202,8 +202,8 @@ function renderMap(reset=false){
  $('map-prev').disabled=currentStep===0;$('map-next').disabled=currentStep===m.steps.length-1;
 }
 $('map-state').addEventListener('change',()=>renderMap(true));$('map-case').addEventListener('change',()=>{currentStep=0;renderMap()});$('map-prev').addEventListener('click',()=>{currentStep--;renderMap();if($('map-prev').disabled)$('map-next').focus()});$('map-next').addEventListener('click',()=>{currentStep++;renderMap();if($('map-next').disabled)$('map-prev').focus()});renderMap(true);
-function renderLibrary(){const records=getLearnResources($('resource-state').value,$('resource-topic').value,$('resource-kind').value);const list=$('learn-resources');list.replaceChildren();$('resource-count').textContent=records.length+' resources';if(!records.length)list.append(el('p','No resources for these filters. Try all provider types or topics.'));for(const r of records){const div=el('article',null,'learn-resource');div.append(el('p',r.kind+' · '+r.topic,'term-category'),anchor([r.title,r.url]),el('p',r.description));list.append(div)}}
+function renderLibrary(){const records=getLearnResources($('resource-state').value,$('resource-topic').value,$('resource-kind').value);const list=$('learn-resources');list.replaceChildren();$('resource-count').textContent=records.length+' resources';if(!records.length)list.append(el('p','No resources for these filters. Try all provider types or topics.'));for(const r of records){const div=el('article',null,'learn-resource');div.append(el('p',(r.state==='both'?'Nationwide':r.state==='ny'?'New York':'Florida')+' · '+r.kind+' · '+r.topic,'term-category'),anchor([r.title,r.url]),el('p',r.description));list.append(div)}}
 for(const id of ['resource-state','resource-topic','resource-kind'])$(id).addEventListener('change',renderLibrary);renderLibrary();
-function syncState(){const state=$('state').value;if(state==='other')return;$('map-state').value=state;renderMap(true);const matching=getMaps(state,$('topic').value)[0];if(matching){$('map-case').value=matching.id;renderMap()}$('resource-state').value=state;$('resource-topic').value=({housing:'Housing',family:'Family',debt:'Debt',general:'all'})[$('topic').value]||'all';renderLibrary()}
+function syncState(){const state=$('state').value;if(state==='other'){$('resource-state').value='all';$('resource-topic').value='all';renderLibrary();return;}$('map-state').value=state;renderMap(true);const matching=getMaps(state,$('topic').value)[0];if(matching){$('map-case').value=matching.id;renderMap()}$('resource-state').value=state;$('resource-topic').value=({housing:'Housing',family:'Family',debt:'Debt',general:'all'})[$('topic').value]||'all';renderLibrary()}
 $('state').addEventListener('change',syncState);$('topic').addEventListener('change',syncState);syncState();
 })();

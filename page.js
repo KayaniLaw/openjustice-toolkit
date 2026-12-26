@@ -1,13 +1,14 @@
 'use strict';
 (() => {
  const $=id=>document.getElementById(id);
- const aliases={setup:'prepare',workbooks:'prepare','first-court':'prepare',processes:'guides','guide-section':'guides',library:'find-help','urgent-help':'find-help','accessibility-help':'find-help','official-forms':'find-help',mission:'about',support:'about',faq:'about','dictionary-section':'dictionary','case-selection':'start','primary-sources':'professionals','review-register':'professionals'};
+ const aliases={papers:'prepare','free-legal-help':'find-help','court-costs':'find-help','pro-bono-volunteer':'professionals',setup:'prepare',workbooks:'prepare','first-court':'prepare',processes:'guides','guide-section':'guides',library:'find-help','urgent-help':'find-help','accessibility-help':'find-help','official-forms':'find-help',mission:'about',support:'about',faq:'about','dictionary-section':'dictionary','case-selection':'start','primary-sources':'professionals','review-register':'professionals'};
  const pages=[...document.querySelectorAll('[data-view]')], hero=document.querySelector('.hero');
  const map=$('maps-context'), directory=$('directory-context'), selection=$('case-selection');
  function updateScope(){
   const value=$('state').value, label=$('state').selectedOptions[0].textContent;
   $('selection-note').textContent=value==='other'?'Choose New York or Florida for tailored guides. Other states can still use general preparation and nationwide help.':'Showing '+label+' resources. Changing state or issue resets the checklist.';
-  map.hidden=value==='other'; directory.hidden=value==='other';
+  map.hidden=value==='other'; directory.hidden=false;$('tailored-resources').hidden=value==='other';if(value!=='other')$('resource-title').textContent=label+' resources for your issue';
+  const aid=document.querySelector('.aid-state-grid');if(aid&&value!=='other'){const item=aid.querySelector('[data-aid-state="'+value+'"]');if(item&&aid.firstElementChild!==item)aid.prepend(item)}
   $('guide-no-state').hidden=value!=='other';
   $('selected-guides').textContent=value==='other'?'Browse legal guides':'See '+label+' guides';
  }
@@ -22,8 +23,8 @@
   setSelect('state',params.get('state'));setSelect('topic',params.get('topic'));
   const key=aliases[raw]||raw, active=pages.some(p=>p.id===key)?key:'start';
   for(const p of pages)p.hidden=p.id!==active;
-  hero.hidden=active!=='start';selection.hidden=!['start','guides','prepare','find-help'].includes(active);
-  document.querySelectorAll('.section-nav a').forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  hero.hidden=active!=='start';selection.hidden=!['start','guides','prepare'].includes(active);
+  document.querySelectorAll('.section-nav a, .professional-nav').forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   updateScope();
   if(scroll)requestAnimationFrame(()=>{
     let target=aliases[raw]?$(raw):null;

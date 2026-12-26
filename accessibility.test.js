@@ -18,3 +18,12 @@ test('guide sharing and text-size control are present and keep the review caveat
  assert.match(page,/params\.get\('state'\)/);assert.match(page,/guide\.open=true/);assert.match(page,/classList\.toggle\('large-text'\)/);
  assert.match(html,/independent legal review is invited and has not been completed/i);
 });
+test('consumer-first navigation and help pathways have valid destinations',()=>{
+ const mainNav=html.match(/<nav class="section-nav"[^>]*>(.*?)<\/nav>/s)[1];
+ assert.equal([...mainNav.matchAll(/<a /g)].length,5);
+ for(const id of ['free-legal-help','urgent-help','court-costs','papers','pro-bono-volunteer','library'])assert.ok(html.includes('id="'+id+'"'),id);
+ assert.match(html,/LawHelpNY/i);assert.match(html,/Florida Law Help/i);assert.match(html,/freelegalanswers\.org/i);
+ assert.match(html,/independent legal review is invited and has not been completed/i);
+ const resources=require(path.join(__dirname,base,'learn.js')).getLearnResources('all');
+ assert.ok(resources.some(r=>r.state==='ny'));assert.ok(resources.some(r=>r.state==='fl'));
+});
