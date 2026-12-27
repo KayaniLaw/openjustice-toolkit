@@ -48,3 +48,12 @@ test('founder biography is linked and ongoing improvement is visible',()=>{
  assert.match(html,/A project that will continue to evolve/);
  assert.match(page,/founder:'about'/);
 });
+test('crawlable founder profile and sitemap reference canonical custom-domain URLs',()=>{
+ const profile=read('nabeel-kayani/index.html'), sitemap=read('sitemap.xml'), robots=read('robots.txt');
+ assert.match(profile,/<h1>Nabeel Kayani<\/h1>/);
+ assert.match(profile,/rel="canonical" href="https:\/\/justicewithoutbarriers\.com\/nabeel-kayani\/"/);
+ assert.match(profile,/"@type":"ProfilePage"/);assert.match(profile,/formal admission pending/i);
+ assert.match(html,/href="nabeel-kayani\/"/);
+ assert.match(sitemap,/<loc>https:\/\/justicewithoutbarriers\.com\/nabeel-kayani\/<\/loc>/);
+ assert.match(robots,/Sitemap: https:\/\/justicewithoutbarriers\.com\/sitemap.xml/);
+});
