@@ -41,3 +41,10 @@ test('county finder lists all counties, valid local referrals and a statewide fa
  for(const id of ['county-help','before-contact','aid-location-state','aid-location-county','county-results'])assert.ok(html.includes('id="'+id+'"'));
  assert.match(html,/<a href="#about">About us<\/a>/);
 });
+test('founder biography is linked and ongoing improvement is visible',()=>{
+ assert.match(html,/<a href="#founder">About the founder<\/a>/);
+ assert.match(html,/id="founder"/);
+ assert.match(html,/Formal admission pending/);
+ assert.match(html,/A project that will continue to evolve/);
+ assert.match(page,/founder:'about'/);
+});
