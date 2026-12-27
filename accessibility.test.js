@@ -57,3 +57,35 @@ test('crawlable founder profile and sitemap reference canonical custom-domain UR
  assert.match(sitemap,/<loc>https:\/\/justicewithoutbarriers\.com\/nabeel-kayani\/<\/loc>/);
  assert.match(robots,/Sitemap: https:\/\/justicewithoutbarriers\.com\/sitemap.xml/);
 });
+
+test('all static external hyperlinks open safely in a separate tab',()=>{
+ const {configureExternalLink}=require(path.join(__dirname,base,'external-links.js'));
+ let externalCount=0;
+ for(const filename of ['index.html','nabeel-kayani/index.html']){
+  for(const [tag] of read(filename).matchAll(/<a\b[^>]*>/g)){
+   const href=tag.match(/\bhref="([^"]+)"/)?.[1];
+   if(!href)continue;
+   const anchor=configureExternalLink({href},'https://justicewithoutbarriers.com/');
+   if(anchor.target==='_blank'){
+    externalCount++;
+    assert.match(tag,/\btarget="_blank"/,href);
+    const rel=tag.match(/\brel="([^"]+)"/)?.[1].split(/\s+/)||[];
+    assert.ok(rel.includes('noopener')&&rel.includes('noreferrer'),href);
+   }else assert.doesNotMatch(tag,/\btarget="_blank"/,href);
+  }
+ }
+ assert.ok(externalCount>50);
+});
+test('dynamic resource links use the same policy without changing internal navigation or downloads',()=>{
+ const {configureExternalLink}=require(path.join(__dirname,base,'external-links.js'));
+ const url='https://justicewithoutbarriers.com/';
+ for(const href of ['https://www.nycourts.gov/','https://github.com/KayaniLaw/openjustice-toolkit','https://bynabeelkayani.substack.com/','//orcid.org/']){
+  const a=configureExternalLink({href},url);
+  assert.equal(a.target,'_blank');assert.equal(a.rel,'noopener noreferrer');
+ }
+ for(const href of ['#guides','/nabeel-kayani/','https://justicewithoutbarriers.com/#about','https://www.justicewithoutbarriers.com/','workbooks/general-preparation-workbook.pdf','mailto:help@example.org','tel:123','blob:https://justicewithoutbarriers.com/a']){
+  assert.equal(configureExternalLink({href},url).target,undefined,href);
+ }
+ assert.match(html,/<script src="external-links.js" defer><\/script><script src="toolkit.js" defer>/);
+ for(const file of ['counties.js','guides.js','learn.js','professional.js','toolkit.js']) assert.match(read(file),/configureExternalLink\(a\)/,file);
+});
