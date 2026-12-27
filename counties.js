@@ -39,7 +39,7 @@ if(typeof module!=='undefined')module.exports={getCounties,getProviders,statewid
 if(typeof document==='undefined')return;
 const $=id=>document.getElementById(id),state=$('aid-location-state'),county=$('aid-location-county'),out=$('county-results');
 const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value)n.textContent=value;if(cls)n.className=cls;return n};
-const link=(name,url,cls)=>{const a=el('a',name,cls);a.href=url;a.rel='noreferrer';return a};
+const link=(name,url,cls)=>{const a=el('a',name,cls);a.href=url;configureExternalLink(a);return a};
 function populate(){county.replaceChildren(new Option('Choose your county',''));for(const c of getCounties(state.value))county.add(new Option(state.value==='ny'&&aliases[c]?c+' ('+aliases[c]+')':c,c));county.disabled=!statewide[state.value];render()}
 function render(){
  out.replaceChildren();const s=statewide[state.value];if(!s){out.append(el('p','Choose New York or Florida. If you are elsewhere, use the nationwide legal aid directory.','muted'));return}
