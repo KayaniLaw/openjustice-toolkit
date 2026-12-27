@@ -4,7 +4,7 @@
  const records=Object.keys(states).flatMap(state=>Object.keys(topics).flatMap(topic=>getGuides(state,topic).map(g=>({state,topic,...g}))));
  const $=id=>document.getElementById(id);
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
- const link=(name,url)=>{const a=el('a',name);a.href=url;a.rel='noreferrer';return a};
+ const link=(name,url)=>{const a=el('a',name);a.href=url;configureExternalLink(a);return a};
  const url=r=>'#guides?state='+r.state+'&topic='+r.topic+'&guide='+encodeURIComponent(r.id);
  const matching=()=>records.filter(r=>($('review-state').value==='all'||r.state===$('review-state').value)&&($('review-topic').value==='all'||r.topic===$('review-topic').value)&&[r.title,r.summary,states[r.state],topics[r.topic]].join(' ').toLowerCase().includes($('review-search').value.trim().toLowerCase()));
  function render(){
