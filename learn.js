@@ -178,7 +178,7 @@ if(typeof module!=='undefined')module.exports={searchTerms,getMaps,getLearnResou
 if(typeof document==='undefined')return;
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
-function anchor([title,url]){const a=el('a',title);a.href=url;a.rel='noreferrer';return a}
+function anchor([title,url]){const a=el('a',title);a.href=url;configureExternalLink(a);return a}
 function sourceList(parent,sources){const ul=el('ul',null,'learn-links');for(const source of sources){const li=el('li');li.append(anchor(source));ul.append(li)}parent.append(ul)}
 let termLimit=12;
 function renderDictionary(){
