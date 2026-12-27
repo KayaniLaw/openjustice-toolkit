@@ -1,7 +1,7 @@
 'use strict';
 (() => {
  const $=id=>document.getElementById(id);
- const aliases={papers:'prepare','free-legal-help':'find-help','court-costs':'find-help','pro-bono-volunteer':'professionals',setup:'prepare',workbooks:'prepare','first-court':'prepare',processes:'guides','guide-section':'guides',library:'find-help','urgent-help':'find-help','accessibility-help':'find-help','official-forms':'find-help',mission:'about',support:'about',faq:'about','dictionary-section':'dictionary','case-selection':'start','primary-sources':'professionals','review-register':'professionals'};
+ const aliases={'county-help':'find-help','before-contact':'find-help',papers:'prepare','free-legal-help':'find-help','court-costs':'find-help','pro-bono-volunteer':'professionals',setup:'prepare',workbooks:'prepare','first-court':'prepare',processes:'guides','guide-section':'guides',library:'find-help','urgent-help':'find-help','accessibility-help':'find-help','official-forms':'find-help',mission:'about',support:'about',faq:'about','dictionary-section':'dictionary','case-selection':'start','primary-sources':'professionals','review-register':'professionals'};
  const pages=[...document.querySelectorAll('[data-view]')], hero=document.querySelector('.hero');
  const map=$('maps-context'), directory=$('directory-context'), selection=$('case-selection');
  function updateScope(){

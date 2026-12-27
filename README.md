@@ -94,3 +94,7 @@ MIT; see LICENSE.
 - Immediate routes to free legal assistance, urgent court-paper guidance and hearing preparation.
 - State-specific legal aid, volunteer lawyer resources, court fee waiver links and urgent referrals; both-state filterable directory independent of guide selection.
 - Plain-language court-document explanations and professional volunteer links. Eligibility, availability and legal requirements must be confirmed; independent legal review remains pending.
+
+### County-first legal help and visible mission
+- About us in main navigation and homepage mission link.
+- All 129 counties, each with at least one source-checked provider referral and statewide search routes. Visible pre-intake checklist and sample phone script. No case data collected; provider eligibility and scope must be confirmed.

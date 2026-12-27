@@ -20,10 +20,24 @@ test('guide sharing and text-size control are present and keep the review caveat
 });
 test('consumer-first navigation and help pathways have valid destinations',()=>{
  const mainNav=html.match(/<nav class="section-nav"[^>]*>(.*?)<\/nav>/s)[1];
- assert.equal([...mainNav.matchAll(/<a /g)].length,5);
+ assert.equal([...mainNav.matchAll(/<a /g)].length,6);
  for(const id of ['free-legal-help','urgent-help','court-costs','papers','pro-bono-volunteer','library'])assert.ok(html.includes('id="'+id+'"'),id);
  assert.match(html,/LawHelpNY/i);assert.match(html,/Florida Law Help/i);assert.match(html,/freelegalanswers\.org/i);
  assert.match(html,/independent legal review is invited and has not been completed/i);
  const resources=require(path.join(__dirname,base,'learn.js')).getLearnResources('all');
  assert.ok(resources.some(r=>r.state==='ny'));assert.ok(resources.some(r=>r.state==='fl'));
+});
+test('county finder lists all counties, valid local referrals and a statewide fallback',()=>{
+ const {getCounties,getProviders,statewide,records}=require(path.join(__dirname,base,'counties.js'));
+ for(const [s,total] of [['ny',62],['fl',67]]){
+  const counties=getCounties(s);assert.equal(counties.length,total);assert.equal(new Set(counties).size,total);
+  assert.ok(statewide[s].url.startsWith('https://'));
+  for(const r of records.filter(r=>r.state===s))for(const c of r.counties)assert.ok(counties.includes(c),c);
+  for(const c of counties){assert.ok(getProviders(s,c).length,c);assert.ok(getProviders(s,c).every(p=>p.state===s&&p.url.startsWith('https://')&&p.source.startsWith('https://')));}
+ }
+ assert.ok(getProviders('fl','Lee').some(p=>p.name.includes('Lee County')));
+ assert.ok(getProviders('ny','New York').some(p=>p.name.includes('Legal Services NYC')));
+ assert.deepEqual(getProviders('ny','Lee'),[]);
+ for(const id of ['county-help','before-contact','aid-location-state','aid-location-county','county-results'])assert.ok(html.includes('id="'+id+'"'));
+ assert.match(html,/<a href="#about">About us<\/a>/);
 });
