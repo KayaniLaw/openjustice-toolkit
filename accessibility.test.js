@@ -44,7 +44,7 @@ test('county finder lists all counties, valid local referrals and a statewide fa
 test('founder biography is linked and ongoing improvement is visible',()=>{
  assert.match(html,/<a href="#founder">About the founder<\/a>/);
  assert.match(html,/id="founder"/);
- assert.match(html,/Nabeel Kayani \| Founder &amp; New York Attorney/);assert.doesNotMatch(html,/formal admission pending/i);
+ assert.match(html,/Nabeel Kayani \| Founder &amp; New York Attorney/);assert.match(html,/data-admission-status>Formal admission pending · January 2027/);
  assert.match(html,/A project that will continue to evolve/);
  assert.match(page,/founder:'about'/);
 });
@@ -52,7 +52,7 @@ test('crawlable founder profile and sitemap reference canonical custom-domain UR
  const profile=read('nabeel-kayani/index.html'), sitemap=read('sitemap.xml'), robots=read('robots.txt');
  assert.match(profile,/<h1>Nabeel Kayani<\/h1>/);
  assert.match(profile,/rel="canonical" href="https:\/\/justicewithoutbarriers\.com\/nabeel-kayani\/"/);
- assert.match(profile,/"@type":"ProfilePage"/);assert.match(profile,/<h3>About Nabeel Kayani<\/h3><p><strong>Founder &amp; New York Attorney<\/strong><\/p>/);assert.match(profile,/"jobTitle":"Founder & New York Attorney"/);assert.doesNotMatch(profile,/formal admission pending/i);
+ assert.match(profile,/"@type":"ProfilePage"/);assert.match(profile,/<h3>About Nabeel Kayani<\/h3><p><strong>Founder &amp; New York Attorney<\/strong><\/p>/);assert.match(profile,/"jobTitle":"Founder"/);assert.equal([...profile.matchAll(/data-admission-status>Formal admission pending · January 2027/g)].length,2);
  assert.match(html,/href="nabeel-kayani\/"/);
  assert.match(sitemap,/<loc>https:\/\/justicewithoutbarriers\.com\/nabeel-kayani\/<\/loc>/);
  assert.match(robots,/Sitemap: https:\/\/justicewithoutbarriers\.com\/sitemap.xml/);
